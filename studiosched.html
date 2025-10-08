@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Schedules - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9fafb;
+    }
+    /* Topbar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+}
+
+.topbar-left img {
+  width: 40px;
+  height: 40px;
+}
+
+.topbar-right .bi-person-circle {
+  font-size: 1.6rem;
+}
+/* Sidebar */
+.sidebar {
+  height: 100vh;
+  background: #111827;
+  color: white;
+  padding-top: 1rem;
+  position: fixed;
+  width: 240px;
+  top: 60px; 
+  left: 0;
+}
+
+.sidebar a {
+  color: #d1d5db;
+  text-decoration: none;
+  display: block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 4px 12px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #2563eb;
+  color: white;
+}
+
+    .content {
+      margin-left: 240px;
+      padding: 20px;
+    }
+    .card {
+      border-radius: 15px;
+      border: none;
+    }
+    .btn-accept {
+      background-color: #22c55e;
+      color: white;
+    }
+    .btn-decline {
+      background-color: #ef4444;
+      color: white;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar d-flex justify-content-between align-items-center">
+    <div class="topbar-left">
+    </div>
+    <div class="topbar-right d-flex align-items-center">
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle text-dark text-decoration-none" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle fs-4 me-1"></i> Admin
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+           <li ><a href="adminlog.html" class="dropdown-item" href="logout.php">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- Sidebar -->
+ <div class="sidebar">
+    <div class="sidebar-logo text-center py-4">
+      <img src="assets/logo.png" alt="Logo" class="logo-img">
+    </div>
+    <a href="C:\Users\de\Desktop\Montra\homedash.html"><i class="button"></i> Dashboard</a>
+    <a href="usermanagement/user_management.html"><i class="button"></i> User Management</a>
+    <a href="reservations.html"><i class="button"></i> Reservations</a>
+    <a href="studiosched.html"class="active"> <i class="button"></i> Studio Schedules</a>
+    <a href=""><i class="bi bi-gear"></i> Settings</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h3 class="mb-4">Studio Schedules</h3>
+
+    <!-- Calendar -->
+    <div class="card shadow-sm p-3 mb-4">
+      <h5>Calendar View</h5>
+      <div id="calendar"></div>
+    </div>
+
+    <!-- Table -->
+    <div class="card shadow-sm p-3">
+      <h5>Detailed Schedule List</h5>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Customer</th>
+              <th>Event Type</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Studio</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sarah Johnson</td>
+              <td>Birthday Photoshoot</td>
+              <td>2025-01-15</td>
+              <td>09:00 - 10:30</td>
+              <td>Studio A</td>
+              <td><span class="badge bg-warning">Pending</span></td>
+              <td>
+                <button class="btn btn-sm btn-accept">Accept</button>
+                <button class="btn btn-sm btn-decline">Decline</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Mike Chen</td>
+              <td>Corporate Headshots</td>
+              <td>2025-01-16</td>
+              <td>11:00 - 12:00</td>
+              <td>Studio B</td>
+              <td><span class="badge bg-success">Confirmed</span></td>
+              <td>
+                <button class="btn btn-sm btn-secondary">Cancel</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Emma Davis</td>
+              <td>Wedding Photos</td>
+              <td>2025-01-18</td>
+              <td>14:00 - 15:30</td>
+              <td>Studio A</td>
+              <td><span class="badge bg-success">Confirmed</span></td>
+              <td>
+                <button class="btn btn-sm btn-secondary">Cancel</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Daniel Lee</td>
+              <td>Family Portrait</td>
+              <td>2025-01-20</td>
+              <td>13:00 - 14:30</td>
+              <td>Studio C</td>
+              <td><span class="badge bg-danger">Declined</span></td>
+              <td>
+                <button class="btn btn-sm btn-accept">Accept</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        events: [
+          {
+            title: 'Sarah Johnson - Birthday (Studio A)',
+            start: '2025-01-15T09:00:00',
+            end: '2025-01-15T10:30:00',
+            color: '#facc15'
+          },
+          {
+            title: 'Mike Chen - Headshots (Studio B)',
+            start: '2025-01-16T11:00:00',
+            end: '2025-01-16T12:00:00',
+            color: '#22c55e'
+          },
+          {
+            title: 'Emma Davis - Wedding (Studio A)',
+            start: '2025-01-18T14:00:00',
+            end: '2025-01-18T15:30:00',
+            color: '#22c55e'
+          },
+          {
+            title: 'Daniel Lee - Family Portrait (Studio C)',
+            start: '2025-01-20T13:00:00',
+            end: '2025-01-20T14:30:00',
+            color: '#ef4444'
+          }
+        ]
+      });
+      calendar.render();
+    });
+  </script>
+
+</body>
+</html>

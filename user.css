@@ -1,0 +1,155 @@
+/* ===== Base Layout ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  display: flex;
+  color: #111827;
+}
+
+h4, h5 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sidebar {
+  height: 100vh;
+  background: #111827;
+  color: white;
+  padding-top: 1rem;
+  position: fixed;
+  width: 240px;
+  top: 60px; /* ✅ push down below topbar (same height as topbar) */
+  left: 0;
+}
+
+.sidebar a {
+  color: #d1d5db;
+  text-decoration: none;
+  display: block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 4px 12px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Full-width Topbar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+}
+
+/* Ensure topbar ignores sidebar */
+.topbar-left img {
+  width: 40px;
+  height: 40px;
+}
+
+.topbar-right .bi-person-circle {
+  font-size: 1.6rem;
+}
+
+/* ===== Content ===== */
+.content {
+  margin-left: 240px;
+  padding: 80px 30px 30px;
+  flex-grow: 1;
+}
+
+.content h5 {
+  color: #111827;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* ===== Card & Table ===== */
+.card {
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+
+.table-header {
+  background: #111827;
+  color: white;
+}
+
+.table td, .table th {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* ===== Modal ===== */
+.modal-content {
+  border-radius: 10px;
+  border: none;
+}
+
+.modal-header {
+  background: #2563eb;
+  color: white;
+  border-bottom: none;
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: #2563eb;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-success {
+  background: #16a34a;
+  border: none;
+}
+
+.btn-success:hover {
+  background: #15803d;
+}
+
+.btn-danger {
+  background: #dc2626;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .topbar {
+    left: 0;
+  }
+  .content {
+    margin-left: 0;
+    padding: 70px 15px 15px;
+  }
+}

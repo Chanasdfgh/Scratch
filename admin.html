@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<td>${escapeHtml(s.email)}</td>
+<td>${escapeHtml(s.phone || '')}</td>
+<td>${escapeHtml(s.message || '')}</td>
+<td>${escapeHtml(s.status)}</td>
+<td>${new Date(s.createdAt).toLocaleString()}</td>
+<td>
+<button data-id="${s.id}" data-action="accepted">Accept</button>
+<button data-id="${s.id}" data-action="declined">Decline</button>
+</td>
+`;
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);
+const container = document.getElementById('list');
+container.innerHTML = '';
+container.appendChild(table);
+
+
+container.querySelectorAll('button').forEach(btn => btn.addEventListener('click', async (e) => {
+const id = e.target.dataset.id;
+const action = e.target.dataset.action;
+e.target.disabled = true;
+try {
+const res2 = await fetch(`/api/submissions/${id}/status`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ status: action })
+});
+if (!res2.ok) throw new Error('Server error');
+await load();
+} catch (err) {
+alert('Failed to update status. Make sure you are authenticated as admin.');
+e.target.disabled = false;
+}
+}));
+}
+
+
+function escapeHtml(str){
+return String(str)
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+
+
+// When page loads the browser will prompt for Basic Auth credentials because the API is protected.
+window.addEventListener('load', load);
+</script>
+</body>
+</html>

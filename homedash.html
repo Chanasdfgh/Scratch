@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Booth Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+ <div class="sidebar">
+    <div class="sidebar-logo text-center py-4">
+      <img src="assets/logo.png" alt="Logo" class="logo-img">
+    </div>
+    <a href="dashboard.html"class="active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a href="usermanagement/user_management.html"><i class="button"></i> User Management</a>
+    <a href="reservations.html"><i class="button"></i> Reservations</a>
+    <a href="studiosched.html"><i class="button"></i> Studio Schedules</a>
+    <a href="#"><i class="bi bi-gear"></i> Settings</a>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar d-flex justify-content-between align-items-center">
+    <div class="topbar-left">
+    </div>
+    <div class="topbar-right d-flex align-items-center">
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle text-dark text-decoration-none" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle fs-4 me-1"></i> Admin
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="profile.php">Profile</a></li>
+           <li ><a href="adminlog.html" class="dropdown-item" href="logout.php">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h3 class="mb-4">Dashboard Overview</h3>
+
+    <!-- Top Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h6>Total Bookings</h6>
+          <h3>247</h3>
+          <small class="text-success">+12% from last month</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h6>Active Users</h6>
+          <h3>1,429</h3>
+          <small class="text-success">+8% from last month</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h6>Revenue</h6>
+          <h3>12,847</h3>
+          <small class="text-success">+15% from last month</small>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+          <h6>Pending Approvals</h6>
+          <h3>23</h3>
+          <small class="text-danger">Requires attention</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Recent Bookings -->
+      <div class="col-lg-6">
+        <div class="card shadow-sm p-3">
+          <h5>Recent Bookings</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>Sarah Johnson</strong><br>
+                Birthday Photoshoot - Jan 15, 2025
+              </div>
+              <div>
+                <button class="btn btn-sm btn-accept">Accept</button>
+                <button class="btn btn-sm btn-decline">Decline</button>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>Mike Chen</strong><br>
+                Corporate Headshots - Jan 16, 2025
+              </div>
+              <div>
+                <button class="btn btn-sm btn-accept">Accept</button>
+                <button class="btn btn-sm btn-decline">Decline</button>
+              </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>Emma Davis</strong><br>
+                Wedding Photos - Jan 18, 2025
+              </div>
+              <div>
+                <button class="btn btn-sm btn-accept">Accept</button>
+                <button class="btn btn-sm btn-decline">Decline</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Today's Schedule -->
+      <div class="col-lg-6">
+        <div class="card shadow-sm p-3">
+          <h5>Today's Schedule <span class="text-muted fs-6">(Jan 14, 2025)</span></h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <strong>9:00 AM - 10:30 AM</strong><br>
+              Family Portrait Session |
+            </li>
+            <li class="list-group-item">
+              <strong>11:00 AM - 12:00 PM</strong><br>
+              Product Photography |
+            </li>
+            <li class="list-group-item">
+              <strong>2:00 PM - 3:30 PM</strong><br>
+              Wedding Shoot |
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
